@@ -1,0 +1,1845 @@
+.app {
+  height: 100vh;
+  position: relative;
+  background: #111;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.custom-alert-box {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  background-color: #ff9800;
+  color: #000000;
+  padding: 20px;
+  border-radius: 0 0 15px 15px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-align: center;
+  z-index: 5000;
+  box-shadow: 0 5px 25px black;
+  transition: top 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  border: 2px solid #e68a00;
+  border-top: none;
+  overflow: hidden;
+}
+
+.custom-alert-box.slide-down {
+  top: 0;
+}
+
+.custom-alert-box::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: rgba(233, 10, 10, 0.907);
+  width: 0%;
+}
+
+.custom-alert-box.slide-down::after {
+  animation: alert-timer 3s linear;
+}
+
+@keyframes alert-timer {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.audio-control-jeu {
+  cursor: pointer;
+  position: absolute;
+  top: 75px;
+  left: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  z-index: 100;
+}
+
+.audio-control-jeu:hover {
+  transform: scale(1.1);
+
+}
+
+.audio-icon {
+  height: 35px;
+  width: auto;
+  filter: drop-shadow(0 0 5px rgba(0, 212, 255, 0.5));
+  transition: opacity 0.3s;
+}
+
+.audio-icon.muted {
+  opacity: 0.4;
+  filter: grayscale(100%);
+}
+
+.chrono-container {
+  position: absolute;
+  top: 10px;
+  left: -25px;
+  z-index: 100;
+  transform: scale(0.6);
+  transform-origin: top-left;
+}
+
+.btn-abandon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 30px;
+  height: auto;
+  z-index: 100;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.quit-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.quit-modal-content {
+  background: #1a1a1a;
+  padding: 30px 50px;
+  border: 2px solid #ff4d4d;
+  border-radius: 15px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 30px rgba(255, 77, 77, 0.4);
+}
+
+.quit-modal-content h2 {
+  margin-bottom: 30px;
+  font-family: "Arial", sans-serif;
+}
+
+.quit-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.btn-oui,
+.btn-non {
+  padding: 10px 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.btn-oui {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+.btn-non {
+  background-color: #444;
+  color: white;
+}
+
+.btn-oui:hover,
+.btn-non:hover {
+  transform: scale(1.05);
+}
+
+.btn-abandon:hover {
+  transform: scale(1.1);
+}
+
+.cards-scroll {
+  flex: 1;
+  width: 100%;
+  overflow-y: auto;
+  padding-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  margin: 40px auto;
+  width: 400px;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  perspective: 1000px;
+  transition: all 0.3s ease;
+}
+
+.card.revealed {
+  width: 400px;
+}
+
+.card:hover .card-inner {
+  transform: scale(1.03);
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.card.flipped {
+  cursor: default;
+}
+
+.overlay-postit {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.card.zoomed {
+  z-index: 10;
+  width: 650px;
+  aspect-ratio: 1 / 1;
+  transform: none;
+  cursor: zoom-out;
+}
+
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.card.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Faces */
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.card-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Dos */
+.card-face.back {
+  transform: rotateY(0deg);
+}
+
+/* Face visible */
+.card-face.front {
+  transform: rotateY(180deg);
+}
+/* Zone cliquable invisible */
+.hotspot {
+  position: absolute;
+  cursor: pointer;
+  z-index: 3;
+}
+
+/* Zone du "23" */
+.hotspot-23 {
+  top: 23.5%;
+  right: 35%;
+  width: 30px;
+  height: 30px;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, 400px);
+  gap: 40px;
+  justify-items: center;
+  align-items: start;
+  max-width: 1400px;
+  margin: auto;
+  scroll-behavior: smooth;
+  padding-top: 120px; 
+  padding-bottom: 100px;
+}
+/* Zone du "26" */
+.hotspot-26 {
+  top: 62%;
+  right: 39%;
+  width: 30px;
+  height: 30px;
+}
+/* ===== HOTSPOT INFO 23 (carte 26) ===== */
+.hotspot-need-23 {
+  position: absolute;
+  top: 0%;
+  left: 2%;
+  width: 30px;
+  height: 30px;
+  z-index: 100;
+}
+
+/* Tooltip */
+.hotspot-need-23 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+/* Apparition au survol */
+.hotspot-need-23:hover .tooltip {
+  opacity: 1;
+}
+/* ===== HOTSPOTS CARTE 26 ===== */
+.hotspot-37,
+.hotspot-87,
+.hotspot-77,
+.hotspot-49 {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  z-index: 6;
+}
+/* A. 37 */
+.hotspot-37 {
+  bottom: 15.25%;
+  left: 39%;
+}
+
+/* C. 87 */
+.hotspot-87 {
+  bottom: 15.25%;
+  right: 14.5%;
+}
+
+/* B. 77 */
+.hotspot-77 {
+  bottom: 7%;
+  left: 39%;
+}
+
+/* D. 49 */
+.hotspot-49 {
+  bottom: 7%;
+  right: 14.5%;
+}
+
+/* ===== Hotspots pour la carte du bureau ===== */
+.hotspot-16,
+.hotspot-45,
+.hotspot-76 {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+/*Carte 16*/
+.hotspot-16 {
+  bottom: 87%;
+  right: 12%;
+}
+/*Carte 45*/
+.hotspot-45 {
+  bottom: 53%;
+  left: 13%;
+}
+/*Carte 76*/
+.hotspot-76 {
+  bottom: 27.5%;
+  right: 1.5%;
+}
+/* ===== HOTSPOTS CARTE 16 (bureau) ===== */
+.hotspot-58,
+.hotspot-13,
+.hotspot-56,
+.hotspot-78 {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 12;
+}
+
+.hotspot-58 {
+  top: 27%;
+  left: 5%;
+}
+
+.hotspot-13 {
+  top: 50%;
+  left: 11%;
+}
+
+.hotspot-56 {
+  top: 65%;
+  left: 10%;
+}
+
+.hotspot-78 {
+  bottom: 11%;
+  right: 6%;
+}
+
+/* ===== HOTSPOTS CARTE 13 (Image 2 - Cadenas) ===== */
+.hotspot-6,
+.hotspot-7,
+.hotspot-8,
+.hotspot-90,
+.hotspot-11 {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  z-index: 12;
+}
+
+/* Numéro 6  */
+.hotspot-6 {
+  top: 56%;
+  right: 52%;
+}
+
+/* Numéro 7 */
+.hotspot-7 {
+  top: 70%;
+  right: 52%;
+}
+
+/* Numéro 8 */
+.hotspot-8 {
+  top: 50%;
+  left: 15%;
+}
+
+/* Numéro 90 */
+.hotspot-90 {
+  bottom: 16%;
+  left: 15%;
+}
+
+/* Numéro 11 */
+.hotspot-11 {
+  top: 64%;
+  left: 15%;
+}
+
+/* ===== HOTSPOT CARTE 11 ===== */
+.hotspot-67 {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  z-index: 12;
+  bottom: 32%;
+  right: 3%;
+  /*background: rgba(255, 0, 0, 0.5);  TEMPORAIRE pour voir le hotspot */
+}
+
+.hotspot-info {
+  position: absolute;
+  top: 0%;
+  left: 2.5%;
+  width: 35px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-info .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-info:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot .tooltip {
+  position: fixed;
+  bottom: 100%;
+  margin-left: 10px;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  transform: translateY(6px);
+  z-index: 9999;
+}
+
+.hotspot:hover .tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hotspot-unused-11 {
+  position: absolute;
+  top: 0%;
+  left: 2.5%;
+  width: 70px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-37 {
+  position: absolute;
+  top: 0%;
+  left: 2.5%;
+  width: 113px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-62 {
+  position: absolute;
+  top: 0%;
+  left: 1%;
+  width: 70px;
+  height: 35px;
+  z-index: 100;
+}
+
+.minimize-btn {
+  position: absolute;
+  top: -5px;
+  left: -20px;
+  width: 24px;
+  height: 24px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 30;
+  padding: 0;
+  transition: transform 0.15s ease;
+  outline: none;
+}
+
+.minimize-btn:focus {
+  outline: none;
+}
+
+.minimize-btn:hover {
+  transform: scale(0.85);
+}
+
+.minimized-zone {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 50;
+}
+
+.mini-card {
+  position: relative;
+  overflow: hidden;
+  width: 90px;
+  height: 90px;
+  background: #000;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.mini-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.mini-card-id {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.mini-card-plus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 32px;
+  color: white;
+  font-weight: bold;
+  pointer-events: none;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+  opacity: 0;
+}
+
+.mini-card:hover .mini-card-plus {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 1;
+}
+
+.hotspot-91 {
+  top: 65%;
+  left: 13%;
+  width: 40px;
+  height: 40px;
+}
+
+.hotspot-71 {
+  top: 10%;
+  right: 16%;
+  width: 40px;
+  height: 40px;
+}
+
+.hotspot-rotor3 {
+  top: 26%;
+  left: 55%;
+  width: 90px;
+  height: 90px;
+}
+/* ===== .zoom-container, .zoomed-image, .close-btn, .zoom-container p sont pour l'image du rotor3 ===== */
+.zoom-container {
+  position: relative;
+  max-width: 80%;
+  max-height: 80%;
+  text-align: center;
+  cursor: default;
+}
+
+.zoomed-image {
+  width: 100%;
+  height: auto;
+  border: 4px solid white;
+  border-radius: 15px;
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.2);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: red;
+  border: none;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.zoom-container p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #ccc;
+}
+/* ===== HOTSPOTS CARTE 56 ===== */
+.hotspot-61,
+.hotspot-62,
+.hotspot-63,
+.hotspot-64 {
+  position: absolute;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
+  z-index: 12;
+}
+
+/* 61 – Vertu */
+.hotspot-61 {
+  bottom: 10%;
+  left: 22%;
+}
+
+/* 62 – Venus */
+.hotspot-62 {
+  bottom: 10%;
+  right: 43.5%;
+}
+
+/* 63 – Biais */
+.hotspot-63 {
+  bottom: 2%;
+  left: 22%;
+}
+
+/* 64 – Brode */
+.hotspot-64 {
+  bottom: 2%;
+  right: 43.5%;
+}
+/* ===== HOTSPOTS CARTE 76 ===== */
+.hotspot-76-74,
+.hotspot-76-31,
+.hotspot-76-21,
+.hotspot-76-14,
+.hotspot-76-75 {
+  position: absolute;
+  width: 31px;
+  height: 31px;
+  cursor: pointer;
+  z-index: 15;
+}
+
+/* 74 */
+.hotspot-76-74 {
+  top: 30%;
+  left: 5%;
+}
+
+/* 31 */
+.hotspot-76-31 {
+  top: 40%;
+  left: 33%;
+}
+
+/* 21 */
+.hotspot-76-21 {
+  top: 29%;
+  right: 7%;
+}
+
+/* 14 */
+.hotspot-76-14 {
+  top: 54%;
+  right: 21%;
+}
+
+/* 75 */
+.hotspot-76-75 {
+  bottom: 45%;
+  left: 9%;
+}
+/* ===== HOTSPOTS CARTE 31 ===== */
+.hotspot-31-2,
+.hotspot-31-3,
+.hotspot-31-4,
+.hotspot-31-5 {
+  position: absolute;
+  width: 25px;
+  height: 20px;
+  cursor: pointer;
+  z-index: 20;
+}
+
+/* Positionnement à ajuster selon ton image */
+.hotspot-31-2 {
+  top: 23%;
+  right: 11%;
+}
+
+.hotspot-31-3 {
+  top: 30%;
+  right: 11%;
+}
+
+.hotspot-31-4 {
+  top: 37%;
+  right: 11%;
+}
+
+.hotspot-31-5 {
+  top: 43%;
+  right: 11%;
+}
+
+/* ===== HOTSPOT POST-IT CARTE 21 (Rotor 1) ===== */
+.hotspot-rotor21 {
+  position: absolute;
+  width: 180px;
+  height: 200px;
+  cursor: pointer;
+  z-index: 12;
+  top: 25%;
+  left: 8%;
+}
+
+/* ===== HOTSPOT POST-IT CARTE 11 (Rotor 2) ===== */
+.hotspot-rotor11 {
+  position: absolute;
+  width: 180px;
+  height: 200px;
+  cursor: pointer;
+  z-index: 12;
+  top: 28%;
+  left: 10%;
+}
+
+/* ===== HOTSPOT CARTE 4 (nombre 50) ===== */
+.hotspot-4-50 {
+  position: absolute;
+  width: 15px;
+  height: 25px;
+  cursor: pointer;
+  z-index: 12;
+  bottom: 42%;
+  right: 22%;
+}
+
+/* ===== INFO-BULLE CARTE 50 ===== */
+.hotspot-unused-50 {
+  position: absolute;
+  bottom: 29%;
+  left: 17%;
+  width: 220px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-50 .tooltip {
+  position: absolute;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.hotspot-unused-50:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot-need-50 {
+  position: absolute;
+  bottom: 30%;
+  left: 0%;
+  width: 65px;
+  height: 30px;
+  z-index: 100;
+}
+
+/* Tooltip */
+.hotspot-need-50 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+/* ===== HOTSPOT CARTE 50 (nombre 88) ===== */
+.hotspot-50-88 {
+  position: absolute;
+  width: 40px;
+  height: 35px;
+  cursor: pointer;
+  z-index: 12;
+  bottom: 10%;
+  left: 20%;
+}
+
+/* ===== INFO-BULLE CARTE 88 ===== */
+.hotspot-unused-88 {
+  position: absolute;
+  bottom: 30%;
+  left: 5%;
+  width: 125px;
+  height: 30px;
+  z-index: 5;
+}
+
+.hotspot-unused-88 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-88:hover .tooltip {
+  opacity: 1;
+}
+.hotspot-need-88 {
+  position: absolute;
+  bottom: 28.5%;
+  right: 0%;
+  width: 125px;
+  height: 30px;
+  z-index: 100;
+}
+
+/* Tooltip */
+.hotspot-need-88 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+/* ===== HOTSPOT CARTE 88 (nombre 96) ===== */
+.hotspot-88-96 {
+  position: absolute;
+  width: 40px;
+  height: 35px;
+  cursor: pointer;
+  z-index: 12;
+  bottom: 2%;
+  right: 42%;
+}
+
+/* ===== INFO-BULLE CARTE 96 ===== */
+.hotspot-unused-96 {
+  position: absolute;
+  top: 0%;
+  left: 9%;
+  width: 35px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-96 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-96:hover .tooltip {
+  opacity: 1;
+}
+
+/* ===== INFO-BULLE CARTE 55 ===== */
+.hotspot-unused-55 {
+  position: absolute;
+  top: 0%;
+  left: 1%;
+  width: 350px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-55 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-55:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot-unused-11 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-11:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot-unused-37 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-37:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot-unused-62 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-62:hover .tooltip {
+  opacity: 1;
+}
+
+/* ===== HOTSPOTS CARTE 88 (nombres 93, 94, 95) ===== */
+.hotspot-88-93,
+.hotspot-88-94,
+.hotspot-88-95 {
+  position: absolute;
+  width: 40px;
+  height: 35px;
+  cursor: pointer;
+  z-index: 12;
+}
+
+/* 93 - en bas à gauche */
+.hotspot-88-93 {
+  bottom: 10%;
+  left: 20%;
+}
+
+/* 94 - en bas à gauche (sous le 93) */
+.hotspot-88-94 {
+  bottom: 2%;
+  left: 21%;
+}
+
+/* 95 - en bas au centre-droit */
+.hotspot-88-95 {
+  bottom: 10%;
+  right: 42%;
+}
+
+/* ===== HOTSPOTS CARTE 50 (nombres 85, 84, 44) ===== */
+.hotspot-50-85,
+.hotspot-50-84,
+.hotspot-50-44 {
+  position: absolute;
+  width: 40px;
+  height: 35px;
+  cursor: pointer;
+  z-index: 12;
+}
+
+/* 85 - en bas au centre-droit */
+.hotspot-50-85 {
+  bottom: 10%;
+  right: 42%;
+}
+
+/* 84 - en bas à gauche (sous le 88) */
+.hotspot-50-84 {
+  bottom: 2%;
+  left: 21%;
+}
+
+/* 44 - en bas à droite */
+.hotspot-50-44 {
+  bottom: 1%;
+  right: 43%;
+}
+/* ===== CARTE STATIQUE (ex: carte 59) ===== */
+.card-static {
+  perspective: none;
+}
+
+.card-inner-static {
+  transform: none !important;
+}
+
+.card-static-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.game-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.game-over-content {
+  background-color: #d32f2f;
+  color: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: "Arial", sans-serif;
+  box-shadow: 0 0 30px rgba(211, 47, 47, 0.6);
+  max-width: 80%;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Style pour le bouton indice sur les cartes */
+.btn-hint-light {
+  position: absolute;
+  top: 10px; /* Ajustez selon vos besoins */
+  right: 10px; /* Ajustez selon vos besoins */
+  background: rgba(255, 255, 0, 0.9);
+  border: 2px solid #000;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 22px;
+  z-index: 999; /* Indispensable pour être au-dessus de tout */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.7);
+  transition: transform 0.2s ease-in-out;
+}
+
+.btn-hint-light:hover {
+  transform: scale(1.1);
+  background: gold;
+}
+
+/* Fenêtre modale des indices */
+.hint-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9); /* Fond très sombre pour bien voir l'indice */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000; /* Plus haut que les cartes et l'UI */
+}
+
+.hint-modal-content {
+  background: #2c3e50;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  border: 2px solid gold;
+  text-align: center;
+}
+
+.hint-text {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border-left: 4px solid gold;
+}
+
+/* Bouton spécial Malus */
+.btn-skip-puzzle {
+  background: #e74c3c !important;
+  color: white;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.btn-skip-puzzle:hover {
+  background: #c0392b !important;
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btn-help-phone {
+  position: absolute;
+  top: 60px;
+  right: 10px;
+  background: rgba(0, 191, 255, 0.9);
+  border: 2px solid #000;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: bold;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.7);
+}
+
+
+/* ========================================
+   HOTSPOTS POUR CARTE 45 (Armoire)
+   ======================================== */
+
+/* Hotspot pour le numéro 18 (en haut à gauche) */
+.hotspot-45-18 {
+  position: absolute;
+  top: 8%;
+  left: 15%;
+  width: 15%;
+  height: 12%;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Hotspot pour le numéro 9 (médaillon au centre gauche) */
+.hotspot-45-9 {
+  position: absolute;
+  top: 29%;
+  left: 17%;
+  width: 12%;
+  height: 15%;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+ 
+}
+
+/* Hotspot pour le numéro 17 (baleine en bas à droite) */
+.hotspot-45-17 {
+  position: absolute;
+  top: 65%;
+  left: 57%;
+  width: 14%;
+  height: 18%;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* ========================================
+   HOTSPOTS POUR CARTE 96 (Énigme chiffrement)
+   ======================================== */
+
+/* Hotspot pour le choix 39 - SACRE VIGENERE */
+.hotspot-96-39 {
+  position: absolute;
+  bottom: 16%;
+  left: 1%;
+  width: 20%;
+  height: 8%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  
+}
+
+/* Hotspot pour le choix 42 - AUCUN CHIFFREMENT */
+.hotspot-96-42 {
+  position: absolute;
+  bottom: 7%;
+  left: 1%;
+  width: 22%;
+  height: 8%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+/* Hotspot pour le choix 97 - POLY ALPHABETIQUE */
+.hotspot-96-97 {
+  position: absolute;
+  bottom: 15%;
+  right: 25%;
+  width: 24%;
+  height: 8%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+ }
+
+/* Hotspot pour le choix 43 - VOICI DU CODE CESAR */
+.hotspot-96-43 {
+  position: absolute;
+  bottom: 6%;
+  right: 22%;
+  width: 24%;
+  height: 8%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+/* ========================================
+   HOTSPOTS POUR CARTE 97 (Mot de passe)
+   ======================================== */
+
+/* Hotspot pour le choix 38 - 698282698582 */
+.hotspot-97-38 {
+  position: absolute;
+  bottom: 13%;
+  left: 10%;
+  width: 28%;
+  height: 7%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+
+/* Hotspot pour le choix 40 - 806583667978 */
+.hotspot-97-40 {
+  position: absolute;
+  bottom: 14%;
+  right: 12%;
+  width: 28%;
+  height: 7%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+/* Hotspot pour le choix 55 - 826981857378 */
+.hotspot-97-55 {
+  position: absolute;
+  bottom: 3%;
+  left: 10%;
+  width: 28%;
+  height: 7%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+
+/* Hotspot pour le choix 41 - 767985806969 */
+.hotspot-97-41 {
+  position: absolute;
+  bottom: 3%;
+  right: 12%;
+  width: 28%;
+  height: 7%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+}
+/* Style pour les tooltips verrouillés */
+.locked {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+.tooltip {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hotspot:hover .tooltip {
+  opacity: 1;
+}
+
+
+/* Bouton historique */
+.btn-history {
+    position: fixed;
+    top: 170px;
+    width: 20px;
+    height: 20px;
+    left: 40px;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    z-index: 1000;
+}
+.history-icon {
+  font-size: 32px;
+}
+
+.history-text {
+  font-size: 12px;
+  color: #d4af37;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.history-numbers-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-number-item {
+  background: linear-gradient(135deg, #0b1d33, #102a4c);
+  border: 2px solid #1e4fa3; 
+  border-radius: 8px;
+  padding: 12px;
+  color: #ffffff;
+  font-size: 16px;
+  text-align: center;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-history:hover {
+    transform: scale(1.05);
+}
+
+/* Overlay de la modale historique */
+.history-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.history-number-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 6px 15px rgba(30, 79, 163, 0.4);
+}
+
+
+/*Label de la carte */
+.history-card-label {
+  flex: 1;
+  text-align: left;
+}
+
+/*Overlay pour le zoom */
+.history-zoom-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  animation: fadeIn 0.25s ease;
+}
+
+
+/*Container de l'image zoomée */
+.history-zoom-container {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/*Image zoomée */
+.history-zoomed-image {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  border: 3px solid #4aa3ff;
+}
+
+/*Bouton de fermeture du zoom */
+.history-zoom-close {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  width: 40px;
+  height: 40px;
+  background: #ff4444;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  z-index: 3001;
+}
+
+
+.history-zoom-close:hover {
+  background: #ff0000;
+  transform: scale(1.15) rotate(90deg);
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.6);
+}
+
+/* Animation de fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* Miniature de la carte */
+.history-card-thumbnail {
+  width: 80px;
+  height: auto;
+  border-radius: 6px;
+  border: 2px solid #4aa3ff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+
+.history-card-thumbnail:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(74, 163, 255, 0.6);
+  border-color: #d4af37;
+}
+
+/* Contenu de la modale historique */
+.history-modal-content {
+  position: relative;
+  background: linear-gradient(135deg, #0f2a44 0%, #081a2b 100%);
+  border: 3px solid #4aa3ff;
+  border-radius: 15px;
+  padding: 30px;
+  max-width: 800px;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+.history-modal-content h2 {
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #1e90ff;
+  border: none;
+  border-radius: 50%;
+
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+
+.close-btn:hover {
+  background: rgba(255, 0, 0, 1);
+  transform: scale(1.1);
+}
+
+
+.history-card-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+}
+
+.no-history {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  margin: 40px 0;
+  font-size: 18px;
+}
+
+/* Animation fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Scrollbar personnalisée pour la modale */
+.history-modal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.history-modal-content::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.history-modal-content::-webkit-scrollbar-thumb {
+  background: #8b4513;
+  border-radius: 10px;
+}
+
+.history-modal-content::-webkit-scrollbar-thumb:hover {
+  background: #a0522d;
+}
+/* ===== HOTSPOT INFO 96 (carte 9) ===== */
+.hotspot-need-9 {
+  position: absolute;
+  top: 1%;
+  left: 0%;
+  width: 30px;
+  height: 30px;
+  z-index: 100;
+}
+
+/* Tooltip */
+.hotspot-need-9 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+/* Apparition au survol */
+.hotspot-need-9:hover .tooltip {
+  opacity: 1;
+}
+
+.hotspot-55-22 {
+  position: absolute;
+  bottom: 32%;
+  right: 31%;
+  width: 8%;
+  height: 8%;
+  cursor: pointer;
+}
+
+
+.hotspot-need-97 {
+  position: absolute;
+  top: 1%;
+  left: 0%;
+  width: 62px;
+  height: 30px;
+  z-index: 100;
+}
+
+/* Tooltip pour la carte 97 */
+.hotspot-need-97 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+/* Apparition au survol */
+.hotspot-need-97:hover .tooltip {
+  opacity: 1;
+}
+
+/* INFO-BULLE pour cartes supprimées (carte 97) */
+.hotspot-unused-97 {
+  position: absolute;
+  top: 1%;
+  left: 17%;
+  width: 60px;
+  height: 35px;
+  z-index: 100;
+}
+
+.hotspot-unused-97 .tooltip {
+  position: fixed;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(0, 0, 0, 0.85);
+  color: #fff;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+}
+
+.hotspot-unused-97:hover .tooltip {
+  opacity: 1;
+}

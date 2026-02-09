@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: escapegame-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/database.sqlite:/app/database.sqlite
+    restart: unless-stopped
+
+  django:
+    build: ./decryptage
+    container_name: escapegame-django
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./decryptage:/app
+      - ./decryptage/database.sqlite:/app/database.sqlite
+    command: python manage.py runserver 0.0.0.0:8000
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: escapegame-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+      - django
+    restart: unless-stopped

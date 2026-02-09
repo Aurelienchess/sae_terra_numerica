@@ -1,0 +1,286 @@
+html {
+    font-size: 12px;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.victory-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    color: white;
+}
+
+.overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 90%);
+    z-index: 1;
+}
+
+.top-bar {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 15px 30px;
+    box-sizing: border-box;
+    z-index: 10;
+}
+
+.project-info h2 {
+    text-transform: none;
+}
+
+.project-info h3 {
+    margin: 0 0 5px 0;
+    font-size: 2.5rem;
+    color: #00d4ff;
+    text-transform: none;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.partner-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.partner-box span {
+    font-size: 1.1rem;
+    color: #d2cecee4;
+    font-style: italic;
+}
+
+.terra-logo {
+    height: 35px;
+    width: auto;
+    background: rgb(255, 255, 255);
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.logos-right {
+    display: flex;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.top-logo {
+    height: 35px;
+    width: auto;
+}
+
+.victory-content-wrapper {
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 800px;
+    margin-top: 0; 
+}
+
+.victory-box {
+    background: rgba(0, 0, 0, 0.9); 
+    border: 3px solid #00d4ff; 
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.4); 
+    padding: 3rem 5rem;
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.congrats-title {
+    font-size: 3rem;
+    color: #00d4ff;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+}
+
+.victory-text {
+    font-size: 1.4rem;
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.btn-see-classement {
+    background-color: #00d4ff;
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 900;
+    padding: 15px 40px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-see-classement:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 255, 13, 0.9);
+    background-color: white;
+}
+
+.btn-see-copy {
+    background-color: #00d4ff;
+    color: #000;
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 15px 40px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+    transition: transform 0.2s, box-shadow 0.3s;
+}
+
+.btn-see-copy:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(240, 9, 82, 0.9);
+    background-color: white;
+}
+
+.btn-return-home {
+    background: transparent;
+    border: 1px solid #555;
+    color: #888;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-return-home:hover {
+    color: white;
+    border-color: white;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.paper-a4-modal {
+    background: white;
+    color: black; 
+    width: 60%; 
+    max-width: 500%; 
+    height: auto; 
+    max-height: 90vh; 
+    padding: 40px;
+    box-sizing: border-box;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    position: relative;
+    overflow-y: auto; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.paper-a4-modal::-webkit-scrollbar {
+    width: 8px;
+}
+.paper-a4-modal::-webkit-scrollbar-track {
+    background: #f1f1f1; 
+}
+.paper-a4-modal::-webkit-scrollbar-thumb {
+    background: #888; 
+}
+
+.paper-content {
+    width: 100%;
+    text-align: center;
+    flex: 1;
+}
+
+.paper-title {
+    font-family: 'Courier New', Courier, monospace; 
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: none;
+    padding-bottom: 0;
+    display: inline-block;
+}
+
+.paper-line {
+    border: 0;
+    height: 1px;
+    background: #333;
+    margin: 10px 0 20px 0;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.paper-body {
+    font-family: 'Arial ', sans-serif;
+    font-size: 1.3rem;
+    text-align: left;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.paper-body h3 {
+    font-weight: normal; 
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: #202222; 
+}
+
+.btn-close-paper {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #ff4d4d; 
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+    border-radius: 3px;
+    transition: 0.2s;
+}
+
+.btn-close-paper:hover {
+    background: #cc0000;
+}

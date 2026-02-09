@@ -1,0 +1,134 @@
+.phone-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.phone-container {
+  background: #333;
+  padding: 20px;
+  border-radius: 20px;
+  border: 4px solid #555;
+  width: 280px;
+  box-shadow: 0 0 20px cyan;
+}
+
+.phone-screen {
+  background: #9cad7d;
+  height: 80px;
+  margin-bottom: 20px;
+  border: 4px inset #444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.phone-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.phone-keypad button {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.num {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.letters {
+  font-size: 0.7rem;
+  color: #888;
+}
+
+.btn-ok {
+  background: darkgreen !important;
+  grid-column: span 1;
+}
+.btn-clear {
+  background: darkred !important;
+}
+
+.phone-close {
+  margin-top: 15px;
+  width: 100%;
+  background: none;
+  color: white;
+  border: 1px solid white;
+  cursor: pointer;
+}
+
+.cursor-letter {
+  color: #444;
+  text-decoration: underline;
+}
+
+.blinking-cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.screen-text {
+  letter-spacing: 2px;
+  font-size: 1.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+.phone-hints {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #1a1a1a;
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.hint-numbers {
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  border-right: 1px solid #444;
+  padding-right: 20px;
+}
+
+.hint-numbers p {
+  margin: 5px 0;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.hint-image img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}

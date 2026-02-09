@@ -1,0 +1,449 @@
+/* MultiplayerRoom.css */
+.multiplayer-room {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+.multiplayer-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;    
+    min-height: 100vh;      
+    padding: 20px;          
+    background-color: #0f172a; 
+}
+.room-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+
+.room-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 800px;
+  background: rgba(30, 41, 59, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(0, 212, 255, 0.3);
+}
+
+.room-title {
+  font-size: 2.5rem;
+  color: #00d4ff;
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.setup-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.room-section {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.player-selector {
+  margin-bottom: 20px;
+  display: flex; /* Ajouté pour mieux aligner le label et l'input */
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.selector-label {
+  display: block;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.player-btn {
+  padding: 12px 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #555;
+  color: #888;
+  font-size: 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+}
+
+.player-number-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid gold;
+  border-radius: 8px;
+  color: white;
+  padding: 10px;
+  font-size: 1.5rem; /* Un peu plus grand pour la lisibilité */
+  width: 100px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.player-number-input:focus {
+  box-shadow: 0 0 10px gold;
+}
+
+.input-hint {
+  display: block;
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+.player-btn:hover {
+  border-color: #888;
+  color: #aaa;
+}
+
+.player-btn.active {
+  background: #00d4ff;
+  color: #000;
+  border-color: #00d4ff;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+.code-input {
+  width: 100%;
+  padding: 15px;
+  background: #1e293b;
+  border: 2px solid #444;
+  border-radius: 10px;
+  color: white;
+  font-size: 1.2rem;
+  text-align: center;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  box-sizing: border-box;
+}
+
+.code-input:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.create-btn {
+  width: 100%;
+  padding: 15px;
+  background: #00d4ff;
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.create-btn:hover {
+  background: #00b8e6;
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+.join-btn {
+  width: 100%;
+  padding: 15px;
+  background: #4ade80;
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+}
+
+.join-btn:hover {
+  background: #3bc76a;
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.5);
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+.divider-text {
+  background: rgba(30, 41, 59, 0.9);
+  padding: 0 20px;
+  color: #64748b;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.room-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.code-box {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 2px solid #00d4ff;
+  flex-wrap: wrap;
+}
+
+.code-label {
+  color: #cbd5e1;
+  font-size: 1.1rem;
+}
+
+.room-code {
+  color: #00d4ff;
+  font-size: 2rem;
+  font-weight: bold;
+  letter-spacing: 5px;
+  font-family: 'Courier New', monospace;
+}
+
+.copy-btn {
+  padding: 8px 16px;
+  background: rgba(0, 212, 255, 0.2);
+  border: 1px solid #00d4ff;
+  border-radius: 8px;
+  color: #00d4ff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+
+.copy-btn:hover {
+  background: rgba(0, 212, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.players-container {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.players-title {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.player-card {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.player-name {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.player-status {
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.player-status.ready {
+  color: #4ade80;
+}
+
+.player-status.not-ready {
+  color: #ef4444;
+}
+
+.empty-slot {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.empty-text {
+  color: #64748b;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ready-btn {
+  padding: 15px 30px;
+  background: #4ade80;
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.ready-btn:hover {
+  background: #3bc76a;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.4);
+}
+
+.start-btn {
+  padding: 15px 30px;
+  background: #00d4ff;
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.start-btn:hover:not(:disabled) {
+  background: #00b8e6;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.leave-btn {
+  padding: 15px 30px;
+  background: #ef4444;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+.leave-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.player-number-input::-webkit-inner-spin-button,
+.player-number-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+@media (max-width: 768px) {
+  .room-content {
+    padding: 20px;
+  }
+  
+  .room-title {
+    font-size: 2rem;
+  }
+  
+  .room-code {
+    font-size: 1.5rem;
+  }
+  
+  .code-box {
+    flex-direction: column;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .ready-btn,
+  .start-btn,
+  .leave-btn {
+    width: 100%;
+  }
+}
